@@ -1,0 +1,28 @@
+region              = "cn-hangzhou"
+availability_zone   = "cn-hangzhou-h"
+vpc_name            = "demo-vpc"
+vpc_cidr            = "10.10.0.0/16"
+vswitch_name        = "demo-vswitch"
+vswitch_cidr        = "10.10.1.0/24"
+security_group_name = "demo-ecs-sg"
+instance_name       = "demo-ecs"
+
+# Optional: explicitly set image and instance type.
+# If unset, Terraform selects them automatically.
+# image_id      = "ubuntu_22_04_x64_20G_alibase_20250117.vhd"
+# instance_type = "ecs.g6.large"
+
+# Strongly recommended: restrict this CIDR in real environments.
+ssh_ingress_cidr = "0.0.0.0/0"
+
+internet_max_bandwidth_out = 5
+system_disk_category       = "cloud_essd"
+system_disk_size           = 40
+
+# Replace with your own strong password.
+instance_password = "ChangeMe_123!"
+
+tags = {
+  project = "terraform-demo"
+  env     = "dev"
+}
